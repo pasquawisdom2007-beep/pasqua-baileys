@@ -1,7 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { DEFAULT_CONNECTION_CONFIG } from '../lib/Defaults/index.js';
 import { Browsers } from '../lib/Utils/browser-utils.js';
 import { getPairingCodePlatform } from '../lib/Utils/companion-reg-client-utils.js';
+
+test('the default browser identity follows the host platform', () => {
+  assert.deepEqual(DEFAULT_CONNECTION_CONFIG.browser, Browsers.appropriate('Chrome'));
+});
 
 test('Windows Chrome uses canonical pairing metadata', () => {
   assert.deepEqual(getPairingCodePlatform(Browsers.windows('Chrome')), {

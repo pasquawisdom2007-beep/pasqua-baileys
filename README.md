@@ -112,6 +112,25 @@ import { makeWASocket } from '@pasqua-baileys/baileys'
 const { makeWASocket } = require('@pasqua-baileys/baileys')
 ```
 
+### Windows support
+
+Baileys connects directly through a WebSocket; it does not require Chrome,
+Selenium, or a browser process. The default browser identity now follows the
+host operating system, including Windows. For a stable Windows desktop
+identity, pass the WhiskeySockets-compatible preset explicitly:
+
+```javascript
+import { Browsers, makeWASocket } from '@pasqua-dev/baileys'
+
+const sock = makeWASocket({
+  browser: Browsers.windows('Desktop'),
+  auth: state
+})
+```
+
+Windows deployments require Node.js 20 or newer. Media thumbnail generation
+also requires `ffmpeg` to be installed and available on `PATH`.
+
 ---
 
 ## Quick Start
