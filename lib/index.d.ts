@@ -124,6 +124,8 @@ export interface AIPromptOptions {
 export interface WASocket {
     sendMessage(jid: string | string[], content: StatusContent | GroupStatusContent | Record<string, unknown>, options?: Partial<StatusOptions> & Record<string, unknown>): Promise<unknown>;
     deleteGroupStatus(jid: string, key: WAMessageKey): Promise<unknown>;
+    /** @deprecated Use deleteGroupStatus(jid, key) instead. */
+    groupRevokeStatus(jid: string, key: WAMessageKey | string, participant?: string): Promise<unknown>;
     /** Reports the contact and blocks it after WhatsApp accepts the report. */
     reportContact(jid: string, messageKeys?: WAMessageKey[]): Promise<unknown>;
     /** Reports the group and leaves it after WhatsApp accepts the report. */
